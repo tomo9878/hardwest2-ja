@@ -1,0 +1,15 @@
+NewsTower_JA.exe に内蔵しているソフトウェア
+============================================
+
+NewsTower_JA.exe は Python と次のライブラリを PyInstaller で1つの exe にまとめたものです。
+
+| ライブラリ | 用途 | ライセンス |
+|---|---|---|
+| Python 3.13 | 実行環境 | PSF License |
+| UnityPy 1.25.3 | Unity のデータの読み書き | MIT（UnityPy_LICENSE.txt） |
+| brotli / lz4 / fsspec | 圧縮・ファイル処理（UnityPy が使用） | MIT / BSD / BSD-3-Clause |
+| texture2ddecoder / etcpak / astc_encoder_py / Pillow | 画像処理（UnityPy が使用） | MIT / MIT / MIT / MIT-CMU |
+| archspec | CPU 判定（UnityPy が使用） | Apache-2.0 または MIT |
+| PyInstaller | exe 化 | GPLv2 以降（作成した exe の配布を認める例外条項つき） |
+
+ゲームのデータ・フォントは同梱していません（フォントはゲームに入っているものを使います）。

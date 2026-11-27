@@ -1,0 +1,39 @@
+name: Auto Release on Push
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # リリースを作成する権限
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # コミットメッセージ取得のために履歴を全部取る
+
+      - name: Get Commit Message
+        id: commit_msg
+        run: echo "msg=$(git log -1 --pretty=%s)" >> $GITHUB_OUTPUT
+
+      - name: Create ZIP
+        # package/ の中身を HardWest2_JA/ フォルダに入れて ZIP にする（展開するとフォルダ1つになる）。
+        run: |
+          mkdir -p dist/HardWest2_JA
+          cp -r package/. dist/HardWest2_JA/
+          cd dist && zip -r ../HardWest2_JA.zip HardWest2_JA
+
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          # タグ名は重複できないのでコミットの ID を入れる
+          tag_name: "release-${{ github.sha }}"
+          name: "${{ steps.commit_msg.outputs.msg }}"
+          files: HardWest2_JA.zip
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
